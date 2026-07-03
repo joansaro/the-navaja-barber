@@ -1,0 +1,66 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const est = 'Est. 2009';
+---
+
+<!-- Split-screen hero: full-bleed photo right, typographic panel left. -->
+<section class="relative isolate grid min-h-[88vh] lg:grid-cols-2">
+  <!-- Text panel -->
+  <div class="relative flex items-center bg-night-950 px-6 py-20 sm:px-10 lg:px-14">
+    <!-- Vertical side label -->
+    <span class="vertical-label absolute left-4 top-1/2 hidden -translate-y-1/2 lg:block">
+      {t('brand.name')} {t('brand.sub')} — {est}
+    </span>
+
+    <div class="mx-auto max-w-xl lg:ml-10">
+      <p class="label reveal">{t('hero.eyebrow')}</p>
+      <h1 class="reveal reveal-d1 mt-7 display text-6xl leading-[0.98] text-warm-100 sm:text-7xl xl:text-8xl">
+        {t('hero.title.1')}<br />
+        <span class="gold-text italic">{t('hero.title.2')}</span>
+      </h1>
+      <p class="reveal reveal-d2 mt-7 max-w-md text-lg font-light leading-relaxed text-warm-200/85">
+        {t('hero.subtitle')}
+      </p>
+      <div class="reveal reveal-d3 mt-10 flex flex-wrap items-center gap-4">
+        <a href={localizePath('/book', lang)} class="btn-gold rounded-sm px-8 py-4 font-[var(--font-label)] text-sm uppercase tracking-[0.18em]">
+          {t('hero.cta.book')}
+        </a>
+        <a href={localizePath('/services', lang)} class="link-line font-[var(--font-label)] text-sm uppercase tracking-[0.18em] text-warm-100">
+          {t('hero.cta.services')} →
+        </a>
+      </div>
+      <p class="reveal reveal-d3 mt-10 inline-flex items-center gap-2 text-sm text-warm-300">
+        <span class="h-2 w-2 rounded-full bg-gold-500"></span>
+        {t('hero.hours')}
+      </p>
+    </div>
+  </div>
+
+  <!-- Photo panel, full bleed -->
+  <div class="relative min-h-[46vh] lg:min-h-0">
+    <img
+      src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=75"
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-night-950/60 via-transparent to-transparent lg:from-night-950/40"></div>
+    <!-- Corner frame ornament -->
+    <div class="pointer-events-none absolute inset-5 border border-gold-500/25"></div>
+  </div>
+</section>
+
+<!-- Slow marquee band -->
+<div class="overflow-hidden border-y border-gold-700/20 bg-night-900 py-4">
+  <div class="marquee-track">
+    {Array.from({ length: 8 }).map(() => (
+      <span class="flex items-center gap-16 whitespace-nowrap">
+        <span class="display text-2xl text-warm-100">The Navaja <span class="gold-text italic">Barber</span></span>
+        <span class="gold-text text-xl">✂</span>
+      </span>
+    ))}
+  </div>
+</div>

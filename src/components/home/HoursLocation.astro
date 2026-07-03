@@ -1,0 +1,51 @@
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { contact } from '../../data/barber';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const hours = [
+  { day: 'hours.weekdays', time: 'hours.weekdays.time' },
+  { day: 'hours.saturday', time: 'hours.saturday.time' },
+  { day: 'hours.sunday', time: 'hours.sunday.time' },
+] as const;
+---
+
+<section class="bg-night-950 py-20 sm:py-28">
+  <div class="container-page grid items-stretch gap-8 lg:grid-cols-2">
+    <div class="reveal">
+      <p class="label gold-rule">{t('hours.eyebrow')}</p>
+      <h2 class="mt-5 display text-4xl text-warm-100 sm:text-5xl">{t('hours.title')}</h2>
+
+      <div class="mt-10 space-y-8">
+        <div>
+          <h3 class="font-[var(--font-label)] text-xs uppercase tracking-[0.25em] gold-text">{t('hours.openHours')}</h3>
+          <dl class="mt-3 space-y-2 text-warm-200">
+            {
+              hours.map((h) => (
+                <div class="flex justify-between border-b border-gold-700/10 pb-2">
+                  <dt>{t(h.day)}</dt>
+                  <dd class="font-medium text-warm-100">{t(h.time)}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div>
+            <h3 class="font-[var(--font-label)] text-xs uppercase tracking-[0.25em] gold-text">{t('hours.address')}</h3>
+            <p class="mt-3 text-warm-200">{contact.address}<br />{contact.city}</p>
+          </div>
+          <div>
+            <h3 class="font-[var(--font-label)] text-xs uppercase tracking-[0.25em] gold-text">{t('hours.contact')}</h3>
+            <p class="mt-3 text-warm-200">{contact.phone}<br />{contact.email}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-d1 min-h-[360px] overflow-hidden rounded-sm border border-gold-700/20">
+      <iframe title="map" class="h-full min-h-[360px] w-full grayscale" loading="lazy" src={contact.mapUrl}></iframe>
+    </div>
+  </div>
+</section>

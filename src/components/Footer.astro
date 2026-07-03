@@ -1,0 +1,68 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+import { contact } from '../data/barber';
+import Emblem from './Emblem.astro';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const links = [
+  { key: 'nav.services', path: '/services' },
+  { key: 'nav.barbers', path: '/barbers' },
+  { key: 'nav.gallery', path: '/gallery' },
+  { key: 'nav.book', path: '/book' },
+] as const;
+
+const socials = [
+  { label: 'Instagram', href: contact.social.instagram, d: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z' },
+  { label: 'Facebook', href: contact.social.facebook, d: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z' },
+];
+---
+
+<footer class="border-t border-gold-700/20 bg-night-900">
+  <div class="container-page grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href={localizePath('/', lang)} class="flex items-center gap-3">
+        <span class="gold-text"><Emblem class="h-9 w-9" /></span>
+        <span class="display text-xl text-warm-100">{t('brand.name')} <span class="gold-text">{t('brand.sub')}</span></span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-warm-300/80">{t('footer.tagline')}</p>
+    </div>
+
+    <div>
+      <h3 class="font-[var(--font-label)] text-xs uppercase tracking-[0.25em] text-gold-500">{t('footer.explore')}</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {links.map((l) => (
+          <li><a href={localizePath(l.path, lang)} class="link-line text-warm-200 hover:text-gold-300">{t(l.key)}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-[var(--font-label)] text-xs uppercase tracking-[0.25em] text-gold-500">{t('footer.visit')}</h3>
+      <ul class="mt-4 space-y-2.5 text-sm text-warm-300/80">
+        <li>{contact.address}</li>
+        <li>{contact.city}</li>
+        <li><a href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`} class="hover:text-gold-300">{contact.phone}</a></li>
+        <li><a href={`mailto:${contact.email}`} class="hover:text-gold-300">{contact.email}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-[var(--font-label)] text-xs uppercase tracking-[0.25em] text-gold-500">{t('footer.follow')}</h3>
+      <div class="mt-4 flex gap-3">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-gold-700/30 text-warm-200 transition-colors hover:border-gold-500 hover:text-gold-400">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d={s.d} /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-gold-700/10">
+    <div class="container-page flex flex-col gap-1 py-5 text-xs text-warm-400/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 {t('brand.name')} {t('brand.sub')}. {t('footer.rights')}</p>
+      <p>{t('footer.disclaimer')}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+import ServiceList from '../ServiceList.astro';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="border-y border-gold-700/15 bg-night-900 py-20 sm:py-28">
+  <div class="container-page">
+    <div class="reveal mx-auto max-w-xl text-center">
+      <p class="label gold-rule justify-center">{t('services.eyebrow')}</p>
+      <h2 class="mt-5 display text-4xl text-warm-100 sm:text-5xl">{t('services.title')}</h2>
+      <p class="mt-4 text-warm-300/80">{t('services.subtitle')}</p>
+    </div>
+
+    <div class="mt-14">
+      <ServiceList />
+    </div>
+
+    <div class="reveal mt-12 text-center">
+      <a href={localizePath('/book', lang)} class="btn-gold inline-block rounded-sm px-8 py-4 font-[var(--font-label)] text-sm uppercase tracking-[0.18em]">
+        {t('hero.cta.book')}
+      </a>
+    </div>
+  </div>
+</section>

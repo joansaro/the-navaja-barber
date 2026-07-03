@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../PageHeader.astro';
+import ServiceList from '../ServiceList.astro';
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('services.title')}>
+  <PageHeader
+    eyebrow={t('services.eyebrow')}
+    title={t('services.title')}
+    subtitle={t('services.subtitle')}
+    image="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=70"
+  />
+
+  <section class="bg-night-950 py-20 sm:py-24">
+    <div class="container-page">
+      <ServiceList />
+      <p class="mx-auto mt-12 max-w-xl text-center text-sm text-warm-400/80">{t('services.note')}</p>
+      <div class="mt-10 text-center">
+        <a href={localizePath('/book', lang)} class="btn-gold inline-block rounded-sm px-8 py-4 font-[var(--font-label)] text-sm uppercase tracking-[0.18em]">
+          {t('hero.cta.book')}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

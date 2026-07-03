@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  image?: string;
+}
+const {
+  eyebrow,
+  title,
+  subtitle,
+  image = 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1600&q=70',
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden border-b border-gold-700/20 bg-night-900">
+  <img src={image} alt="" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-20" loading="eager" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-night-950/70 via-night-950/60 to-night-950"></div>
+  <!-- Corner frame ornament -->
+  <div class="pointer-events-none absolute inset-4 border border-gold-500/15 sm:inset-6"></div>
+  <div class="container-page py-20 text-center sm:py-24">
+    {eyebrow && <p class="label gold-rule reveal justify-center">{eyebrow}</p>}
+    <h1 class="reveal mt-5 display text-5xl text-warm-100 sm:text-6xl md:text-7xl">{title}</h1>
+    {subtitle && <p class="reveal reveal-d1 mx-auto mt-5 max-w-xl text-lg font-light italic text-warm-300/85">{subtitle}</p>}
+  </div>
+</section>

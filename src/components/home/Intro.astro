@@ -1,0 +1,43 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const points = ['intro.point1', 'intro.point2', 'intro.point3'] as const;
+---
+
+<section class="bg-night-950 py-20 sm:py-28">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="reveal relative">
+      <div class="overflow-hidden rounded-sm border border-gold-700/20">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=72" alt="" class="aspect-[4/5] w-full object-cover" loading="lazy" />
+      </div>
+      <div class="absolute -bottom-6 -right-6 hidden card-warm rounded-sm px-7 py-5 text-center sm:block">
+        <span class="block display text-4xl gold-text">15+</span>
+        <span class="font-[var(--font-label)] text-[10px] uppercase tracking-[0.2em] text-warm-300">{lang === 'es' ? 'Años de oficio' : 'Years of craft'}</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="label gold-rule reveal">{t('intro.eyebrow')}</p>
+      <h2 class="reveal mt-5 display text-4xl text-warm-100 sm:text-5xl">{t('intro.title')}</h2>
+      <p class="reveal reveal-d1 mt-6 text-lg leading-relaxed text-warm-300/85">{t('intro.text')}</p>
+
+      <ul class="reveal reveal-d2 mt-8 space-y-4">
+        {
+          points.map((p) => (
+            <li class="flex items-center gap-3 text-warm-200">
+              <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold-600/40 gold-text">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              {t(p)}
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={localizePath('/about', lang)} class="reveal reveal-d2 mt-9 inline-block link-line font-[var(--font-label)] text-sm uppercase tracking-[0.18em] gold-text">
+        {t('intro.cta')} →
+      </a>
+    </div>
+  </div>
+</section>

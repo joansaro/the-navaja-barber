@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../PageHeader.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { gallery } from '../../data/barber';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const images = [...gallery, ...gallery];
+---
+
+<BaseLayout title={t('gallery.title')}>
+  <PageHeader
+    eyebrow={t('gallery.eyebrow')}
+    title={t('gallery.title')}
+    subtitle={t('gallery.subtitle')}
+    image="https://images.unsplash.com/photo-1587909209111-5097ee578ec3?auto=format&fit=crop&w=1600&q=70"
+  />
+
+  <section class="bg-night-950 py-20 sm:py-24">
+    <div class="container-page columns-2 gap-4 md:columns-3 [&>*]:mb-4">
+      {
+        images.map((src, i) => (
+          <div class="group overflow-hidden rounded-sm">
+            <img
+              src={src}
+              alt=""
+              class:list={['w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]', i % 3 === 0 ? 'aspect-[3/4]' : 'aspect-square']}
+              loading="lazy"
+            />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

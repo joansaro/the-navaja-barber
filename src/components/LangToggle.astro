@@ -1,0 +1,27 @@
+---
+import { getLangFromUrl, alternatePath } from '../i18n/utils';
+import { languages, type Lang } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const codes = Object.keys(languages) as Lang[];
+---
+
+<div class="flex items-center gap-1.5 font-[var(--font-label)] text-xs tracking-widest">
+  {
+    codes.map((code, i) => (
+      <>
+        {i > 0 && <span class="text-warm-400/50">/</span>}
+        <a
+          href={alternatePath(Astro.url, code)}
+          class:list={[
+            'uppercase transition-colors',
+            code === lang ? 'gold-text' : 'text-warm-300 hover:text-gold-300',
+          ]}
+          aria-current={code === lang ? 'true' : undefined}
+        >
+          {languages[code]}
+        </a>
+      </>
+    ))
+  }
+</div>

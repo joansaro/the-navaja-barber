@@ -1,0 +1,18 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="relative isolate overflow-hidden border-y border-gold-700/20 py-24 text-center">
+  <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1600&q=70" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-15" loading="lazy" />
+  <div class="absolute inset-0 -z-10 bg-night-950/70"></div>
+  <div class="container-narrow">
+    <p class="label gold-rule justify-center">{t('hours.eyebrow')}</p>
+    <h2 class="mt-5 display text-4xl text-warm-100 sm:text-5xl md:text-6xl">{t('cta.title')}</h2>
+    <p class="mx-auto mt-4 max-w-md text-warm-200/85">{t('cta.subtitle')}</p>
+    <a href={localizePath('/book', lang)} class="btn-gold mt-9 inline-block rounded-sm px-10 py-4 font-[var(--font-label)] text-sm uppercase tracking-[0.18em]">
+      {t('cta.button')}
+    </a>
+  </div>
+</section>

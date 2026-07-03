@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title="404">
+  <section class="flex min-h-[60vh] items-center justify-center bg-night-950 text-center">
+    <div class="container-narrow">
+      <p class="display text-7xl gold-text sm:text-9xl">404</p>
+      <p class="mt-4 text-xl text-warm-200">
+        {lang === 'es' ? 'No encontramos esta página.' : 'We couldn’t find this page.'}
+      </p>
+      <a href={localizePath('/', lang)} class="btn-gold mt-8 inline-block rounded-sm px-8 py-3.5 font-[var(--font-label)] text-sm uppercase tracking-[0.18em]">
+        {t('nav.home')}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

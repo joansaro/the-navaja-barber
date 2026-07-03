@@ -1,0 +1,45 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+import { services } from '../data/barber';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
+const items = services.map((s, i) => ({
+  ...s,
+  numeral: ROMAN[i] ?? String(i + 1),
+  name: t(`svc.${s.key}.name` as Parameters<typeof t>[0]),
+  desc: t(`svc.${s.key}.desc` as Parameters<typeof t>[0]),
+}));
+const bookHref = localizePath('/book', lang);
+---
+
+<!-- Tailor's list: one column, roman numerals, generous rhythm. -->
+<div class="mx-auto max-w-3xl">
+  {
+    items.map((s) => (
+      <a
+        href={bookHref}
+        class="reveal group flex items-baseline gap-5 border-b border-gold-700/15 py-7 transition-colors hover:bg-night-900/60 sm:gap-8"
+      >
+        <span class="display w-10 shrink-0 text-right text-xl text-gold-600/70">{s.numeral}</span>
+        <div class="min-w-0 flex-1">
+          <h3 class="flex flex-wrap items-baseline gap-3 display text-2xl text-warm-100 transition-colors group-hover:text-gold-300 sm:text-3xl">
+            {s.name}
+            {s.popular && (
+              <span class="font-[var(--font-label)] rounded-sm border border-gold-600/50 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] gold-text">
+                {t('svc.tag.popular')}
+              </span>
+            )}
+          </h3>
+          <p class="mt-1.5 text-sm font-light text-warm-300/75">{s.desc}</p>
+          <p class="mt-1 font-[var(--font-label)] text-xs uppercase tracking-[0.25em] text-warm-400/60">
+            {s.duration} {t('services.duration')}
+          </p>
+        </div>
+        <span class="display shrink-0 text-2xl gold-text sm:text-3xl">{s.price}</span>
+      </a>
+    ))
+  }
+</div>

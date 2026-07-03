@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../PageHeader.astro';
+import BarberCard from '../BarberCard.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { barbers } from '../../data/barber';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('barbers.title')}>
+  <PageHeader
+    eyebrow={t('barbers.eyebrow')}
+    title={t('barbers.title')}
+    subtitle={t('barbers.subtitle')}
+    image="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1600&q=70"
+  />
+
+  <section class="bg-night-950 py-20 sm:py-24">
+    <div class="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {barbers.map((b) => <BarberCard barber={b} />)}
+    </div>
+  </section>
+</BaseLayout>

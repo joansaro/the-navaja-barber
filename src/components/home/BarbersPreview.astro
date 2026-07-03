@@ -1,0 +1,26 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+import { barbers } from '../../data/barber';
+import BarberCard from '../BarberCard.astro';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section class="bg-night-950 py-20 sm:py-28">
+  <div class="container-page">
+    <div class="reveal flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-xl">
+        <p class="label gold-rule">{t('barbers.eyebrow')}</p>
+        <h2 class="mt-5 display text-4xl text-warm-100 sm:text-5xl">{t('barbers.title')}</h2>
+        <p class="mt-4 text-warm-300/80">{t('barbers.subtitle')}</p>
+      </div>
+      <a href={localizePath('/barbers', lang)} class="link-line font-[var(--font-label)] text-sm uppercase tracking-[0.18em] gold-text">
+        {t('nav.barbers')} →
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {barbers.map((b) => <BarberCard barber={b} />)}
+    </div>
+  </div>
+</section>

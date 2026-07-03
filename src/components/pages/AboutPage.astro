@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../PageHeader.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const values = [
+  { title: 'about.value1.title', text: 'about.value1.text' },
+  { title: 'about.value2.title', text: 'about.value2.text' },
+  { title: 'about.value3.title', text: 'about.value3.text' },
+] as const;
+---
+
+<BaseLayout title={t('about.title')}>
+  <PageHeader
+    eyebrow={t('about.eyebrow')}
+    title={t('about.title')}
+    image="https://images.unsplash.com/photo-1596728325488-58c87691e9af?auto=format&fit=crop&w=1600&q=70"
+  />
+
+  <section class="bg-night-950 py-20 sm:py-28">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div class="reveal overflow-hidden rounded-sm border border-gold-700/20">
+        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1000&q=72" alt={t('about.title')} class="aspect-[4/5] w-full object-cover" loading="lazy" />
+      </div>
+      <div class="reveal">
+        <p class="display text-2xl italic gold-text sm:text-3xl">{t('about.lead')}</p>
+        <div class="mt-6 space-y-5 leading-relaxed text-warm-300/85">
+          <p>{t('about.p1')}</p>
+          <p>{t('about.p2')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gold-700/15 bg-night-900 py-20 sm:py-28">
+    <div class="container-page grid gap-8 md:grid-cols-3">
+      {
+        values.map((v, i) => (
+          <div class="reveal card-warm rounded-sm p-8 text-center">
+            <span class="display text-4xl gold-text">0{i + 1}</span>
+            <h3 class="mt-4 display text-2xl text-warm-100">{t(v.title)}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-warm-300/80">{t(v.text)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

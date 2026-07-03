@@ -1,0 +1,25 @@
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { gallery } from '../../data/barber';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const imgs = gallery.slice(0, 6);
+---
+
+<section class="border-y border-gold-700/15 bg-night-900 py-20 sm:py-28">
+  <div class="container-page text-center">
+    <p class="label gold-rule justify-center">{t('gallery.eyebrow')}</p>
+    <h2 class="mt-5 display text-4xl text-warm-100 sm:text-5xl">{t('gallery.title')}</h2>
+    <p class="mx-auto mt-4 max-w-lg text-warm-300/80">{t('gallery.subtitle')}</p>
+  </div>
+
+  <div class="container-page mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    {
+      imgs.map((src) => (
+        <div class="group overflow-hidden rounded-sm">
+          <img src={src} alt="" class="aspect-square w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" loading="lazy" />
+        </div>
+      ))
+    }
+  </div>
+</section>

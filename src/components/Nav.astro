@@ -1,0 +1,101 @@
+---
+import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+import LangToggle from './LangToggle.astro';
+import Emblem from './Emblem.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const links = [
+  { key: 'nav.home', path: '/' },
+  { key: 'nav.services', path: '/services' },
+  { key: 'nav.barbers', path: '/barbers' },
+  { key: 'nav.gallery', path: '/gallery' },
+  { key: 'nav.book', path: '/book' },
+] as const;
+
+const current = Astro.url.pathname.replace(/^\/en/, '').replace(/\/$/, '') || '/';
+const isActive = (path: string) => (path === '/' ? current === '/' : current.startsWith(path));
+---
+
+<header id="site-header" class="sticky top-0 z-50 border-b border-gold-700/25 bg-night-950/90 backdrop-blur-md">
+  <div class="container-page flex items-center justify-between gap-6 py-4">
+    <a href={localizePath('/', lang)} class="flex items-center gap-3 leading-none">
+      <span class="gold-text"><Emblem class="h-9 w-9" /></span>
+      <span>
+        <span class="block display text-xl text-warm-100">{t('brand.name')} <span class="gold-text">{t('brand.sub')}</span></span>
+        <span class="mt-0.5 block font-[var(--font-label)] text-[9px] uppercase tracking-[0.4em] text-warm-400">Est. 2009</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+      {
+        links.map((l) => (
+          <a
+            href={localizePath(l.path, lang)}
+            class:list={[
+              'link-line font-[var(--font-label)] text-sm uppercase tracking-[0.18em] transition-colors',
+              isActive(l.path) ? 'gold-text' : 'text-warm-200 hover:text-gold-300',
+            ]}
+            aria-current={isActive(l.path) ? 'page' : undefined}
+          >
+            {t(l.key)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-5">
+      <div class="hidden sm:block"><LangToggle /></div>
+      <a href={localizePath('/book', lang)} class="btn-gold hidden rounded-sm px-5 py-2.5 font-[var(--font-label)] text-xs uppercase tracking-[0.18em] lg:inline-block">
+        {t('nav.book')}
+      </a>
+      <button id="menu-toggle" class="inline-flex h-10 w-10 items-center justify-center text-warm-100 lg:hidden" aria-label={t('nav.menu')} aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="menu-open h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="menu-close hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-gold-700/20 bg-night-900 lg:hidden" aria-label="Mobile">
+    <div class="container-page flex flex-col py-2">
+      {
+        links.map((l) => (
+          <a
+            href={localizePath(l.path, lang)}
+            class:list={[
+              'border-b border-gold-700/10 py-3 font-[var(--font-label)] text-sm uppercase tracking-[0.18em]',
+              isActive(l.path) ? 'gold-text' : 'text-warm-200',
+            ]}
+          >
+            {t(l.key)}
+          </a>
+        ))
+      }
+      <div class="flex items-center justify-between py-4">
+        <LangToggle />
+        <a href={localizePath('/book', lang)} class="btn-gold rounded-sm px-5 py-2 font-[var(--font-label)] text-xs uppercase tracking-[0.18em]">{t('nav.book')}</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  function setupNav() {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu || toggle.dataset.bound === '1') return;
+    toggle.dataset.bound = '1';
+    const openIcon = toggle.querySelector('.menu-open');
+    const closeIcon = toggle.querySelector('.menu-close');
+    toggle.addEventListener('click', () => {
+      const isOpen = !menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      openIcon?.classList.toggle('hidden', !isOpen);
+      closeIcon?.classList.toggle('hidden', isOpen);
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+  }
+  setupNav();
+  document.addEventListener('astro:page-load', setupNav);
+</script>

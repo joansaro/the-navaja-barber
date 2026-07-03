@@ -1,0 +1,25 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { Barber } from '../data/barber';
+interface Props { barber: Barber; }
+const { barber } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const role = t(barber.roleKey as Parameters<typeof t>[0]);
+const bio = t(barber.bioKey as Parameters<typeof t>[0]);
+---
+
+<article class="reveal group">
+  <div class="relative overflow-hidden rounded-sm">
+    <img src={barber.image} alt={barber.name} class="aspect-[3/4] w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/10 to-transparent"></div>
+    <a href={barber.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${barber.name}`} class="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-500/40 bg-night-950/50 text-gold-400 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+    </a>
+    <div class="absolute inset-x-0 bottom-0 p-5">
+      <h3 class="display text-2xl text-warm-100">{barber.name}</h3>
+      <p class="font-[var(--font-label)] mt-1 text-[11px] uppercase tracking-[0.2em] gold-text">{role}</p>
+    </div>
+  </div>
+  <p class="mt-4 text-sm leading-relaxed text-warm-300/80">{bio}</p>
+</article>

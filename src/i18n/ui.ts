@@ -1,0 +1,268 @@
+export const languages = {
+  es: 'ES',
+  en: 'EN',
+} as const;
+
+export const defaultLang = 'es';
+export type Lang = keyof typeof languages;
+
+export const ui = {
+  es: {
+    'brand.name': 'The Navaja',
+    'brand.sub': 'Barber',
+    'brand.tagline': 'Barbería clásica, estilo atemporal',
+
+    'nav.home': 'Inicio',
+    'nav.services': 'Servicios',
+    'nav.barbers': 'Barberos',
+    'nav.gallery': 'Galería',
+    'nav.book': 'Reservar',
+    'nav.menu': 'Menú',
+    'nav.lang': 'Idioma',
+    'nav.callcta': 'Reserva tu cita',
+
+    // Hero
+    'hero.eyebrow': 'Barbería de tradición · Desde 2009',
+    'hero.title.1': 'El arte de',
+    'hero.title.2': 'la navaja',
+    'hero.subtitle':
+      'Cortes clásicos y modernos, afeitado a navaja y cuidado de barba en un ambiente cálido donde cada detalle cuenta.',
+    'hero.cta.book': 'Reservar cita',
+    'hero.cta.services': 'Ver servicios',
+    'hero.hours': 'Abierto hoy · 9:00 – 21:00',
+
+    // Intro
+    'intro.eyebrow': 'Quiénes somos',
+    'intro.title': 'Más que un corte, un ritual',
+    'intro.text':
+      'En The Navaja entendemos la barbería como un oficio. Combinamos técnicas tradicionales con un estilo moderno para que salgas no solo bien arreglado, sino renovado.',
+    'intro.point1': 'Barberos maestros con años de oficio',
+    'intro.point2': 'Productos premium de cuidado masculino',
+    'intro.point3': 'Toalla caliente y afeitado a navaja',
+    'intro.cta': 'Conócenos',
+
+    // Services
+    'services.eyebrow': 'La carta',
+    'services.title': 'Servicios',
+    'services.subtitle': 'Precios claros, calidad sin concesiones.',
+    'services.book': 'Reservar',
+    'services.note': 'Todos los servicios incluyen consulta de estilo y toalla caliente.',
+    'services.duration': 'min',
+
+    // Service items
+    'svc.haircut.name': 'Corte de cabello',
+    'svc.haircut.desc': 'Corte personalizado, lavado y peinado.',
+    'svc.beard.name': 'Arreglo de barba',
+    'svc.beard.desc': 'Perfilado, recorte y aceite hidratante.',
+    'svc.shave.name': 'Afeitado a navaja',
+    'svc.shave.desc': 'Afeitado clásico con toalla caliente.',
+    'svc.combo.name': 'Corte + Barba',
+    'svc.combo.desc': 'El paquete completo para un look impecable.',
+    'svc.kids.name': 'Corte infantil',
+    'svc.kids.desc': 'Para los más pequeños (hasta 12 años).',
+    'svc.dye.name': 'Color & Camuflaje',
+    'svc.dye.desc': 'Difuminado de canas o color completo.',
+    'svc.tag.popular': 'Popular',
+
+    // Barbers
+    'barbers.eyebrow': 'El equipo',
+    'barbers.title': 'Nuestros barberos',
+    'barbers.subtitle': 'Manos expertas, mirada de artista.',
+    'barbers.book': 'Reservar con',
+    'barber.1.role': 'Maestro Barbero · Fundador',
+    'barber.1.bio': 'Más de 15 años perfeccionando el corte clásico y el afeitado a navaja.',
+    'barber.2.role': 'Barbero Senior',
+    'barber.2.bio': 'Especialista en fades, diseños y estilos modernos.',
+    'barber.3.role': 'Barbero · Estilista',
+    'barber.3.bio': 'Experto en barba, color y cuidado de la piel.',
+    'barber.4.role': 'Barbero',
+    'barber.4.bio': 'Cortes precisos y atención al detalle en cada cliente.',
+
+    // Gallery
+    'gallery.eyebrow': 'El trabajo',
+    'gallery.title': 'Nuestro estilo',
+    'gallery.subtitle': 'Una muestra de cortes, barbas y ambiente.',
+
+    // Testimonials
+    'testimonials.eyebrow': 'Reseñas',
+    'testimonials.title': 'Lo que dicen nuestros clientes',
+
+    // Booking CTA
+    'cta.title': 'Tu mejor versión te espera',
+    'cta.subtitle': 'Reserva en segundos y déjate en buenas manos.',
+    'cta.button': 'Reservar ahora',
+
+    // Hours
+    'hours.eyebrow': 'Visítanos',
+    'hours.title': 'Dónde encontrarnos',
+    'hours.openHours': 'Horario',
+    'hours.weekdays': 'Lunes a viernes',
+    'hours.saturday': 'Sábado',
+    'hours.sunday': 'Domingo',
+    'hours.weekdays.time': '9:00 – 21:00',
+    'hours.saturday.time': '9:00 – 20:00',
+    'hours.sunday.time': 'Cerrado',
+    'hours.address': 'Dirección',
+    'hours.contact': 'Contacto',
+
+    // About page
+    'about.eyebrow': 'Nuestra historia',
+    'about.title': 'Oficio, estilo y carácter',
+    'about.lead': 'Lo que empezó con una silla y una navaja, hoy es un punto de referencia para el hombre que cuida su imagen.',
+    'about.p1': 'Abrimos en 2009 con una idea simple: rescatar la barbería de siempre, esa donde el cliente es bienvenido, la charla fluye y el corte se hace con calma y maestría.',
+    'about.p2': 'Cada barbero de The Navaja es un artesano. Nos formamos constantemente, cuidamos nuestras herramientas y elegimos solo productos premium, porque tu imagen lo merece.',
+    'about.value1.title': 'Tradición',
+    'about.value1.text': 'Técnicas clásicas heredadas y perfeccionadas.',
+    'about.value2.title': 'Precisión',
+    'about.value2.text': 'Cada corte, milimétricamente cuidado.',
+    'about.value3.title': 'Ambiente',
+    'about.value3.text': 'Un espacio cálido donde relajarte y desconectar.',
+
+    // Book page
+    'book.eyebrow': 'Reserva',
+    'book.title': 'Reserva tu cita',
+    'book.subtitle': 'Elige servicio, barbero y horario. Te confirmamos al instante.',
+    'book.form.title': 'Solicitud de cita',
+    'book.form.name': 'Nombre',
+    'book.form.phone': 'Teléfono',
+    'book.form.service': 'Servicio',
+    'book.form.barber': 'Barbero',
+    'book.form.barber.any': 'Sin preferencia',
+    'book.form.date': 'Fecha',
+    'book.form.time': 'Hora',
+    'book.form.submit': 'Solicitar cita',
+    'book.form.note': 'Demostración — el formulario no envía datos reales.',
+    'book.form.success': '✓ ¡Solicitud recibida! Te contactaremos para confirmar.',
+
+    // Footer
+    'footer.tagline': 'Barbería clásica con alma. Cortes, barba y afeitado a navaja desde 2009.',
+    'footer.explore': 'Explora',
+    'footer.visit': 'Visítanos',
+    'footer.follow': 'Síguenos',
+    'footer.rights': 'Todos los derechos reservados.',
+    'footer.disclaimer': 'Sitio ficticio creado con fines de demostración.',
+  },
+  en: {
+    'brand.name': 'The Navaja',
+    'brand.sub': 'Barber',
+    'brand.tagline': 'Classic barbershop, timeless style',
+
+    'nav.home': 'Home',
+    'nav.services': 'Services',
+    'nav.barbers': 'Barbers',
+    'nav.gallery': 'Gallery',
+    'nav.book': 'Book',
+    'nav.menu': 'Menu',
+    'nav.lang': 'Language',
+    'nav.callcta': 'Book your visit',
+
+    'hero.eyebrow': 'Traditional barbershop · Since 2009',
+    'hero.title.1': 'The art of',
+    'hero.title.2': 'the blade',
+    'hero.subtitle':
+      'Classic and modern cuts, straight-razor shaves and beard care in a warm space where every detail matters.',
+    'hero.cta.book': 'Book appointment',
+    'hero.cta.services': 'View services',
+    'hero.hours': 'Open today · 9:00 – 21:00',
+
+    'intro.eyebrow': 'Who we are',
+    'intro.title': 'More than a cut, a ritual',
+    'intro.text':
+      'At The Navaja we treat barbering as a craft. We blend traditional techniques with a modern edge so you leave not just groomed, but renewed.',
+    'intro.point1': 'Master barbers with years of craft',
+    'intro.point2': 'Premium men’s grooming products',
+    'intro.point3': 'Hot towel and straight-razor shave',
+    'intro.cta': 'About us',
+
+    'services.eyebrow': 'The menu',
+    'services.title': 'Services',
+    'services.subtitle': 'Clear prices, no compromise on quality.',
+    'services.book': 'Book',
+    'services.note': 'All services include a style consultation and hot towel.',
+    'services.duration': 'min',
+
+    'svc.haircut.name': 'Haircut',
+    'svc.haircut.desc': 'Custom cut, wash and style.',
+    'svc.beard.name': 'Beard trim',
+    'svc.beard.desc': 'Shaping, trim and conditioning oil.',
+    'svc.shave.name': 'Straight-razor shave',
+    'svc.shave.desc': 'Classic shave with hot towel.',
+    'svc.combo.name': 'Cut + Beard',
+    'svc.combo.desc': 'The full package for a flawless look.',
+    'svc.kids.name': 'Kids cut',
+    'svc.kids.desc': 'For the little ones (up to age 12).',
+    'svc.dye.name': 'Color & Camo',
+    'svc.dye.desc': 'Grey blending or full color.',
+    'svc.tag.popular': 'Popular',
+
+    'barbers.eyebrow': 'The team',
+    'barbers.title': 'Our barbers',
+    'barbers.subtitle': 'Expert hands, an artist’s eye.',
+    'barbers.book': 'Book with',
+    'barber.1.role': 'Master Barber · Founder',
+    'barber.1.bio': 'Over 15 years perfecting the classic cut and the straight-razor shave.',
+    'barber.2.role': 'Senior Barber',
+    'barber.2.bio': 'Specialist in fades, designs and modern styles.',
+    'barber.3.role': 'Barber · Stylist',
+    'barber.3.bio': 'Expert in beard work, color and skin care.',
+    'barber.4.role': 'Barber',
+    'barber.4.bio': 'Precise cuts and attention to detail for every client.',
+
+    'gallery.eyebrow': 'The work',
+    'gallery.title': 'Our style',
+    'gallery.subtitle': 'A glimpse of cuts, beards and atmosphere.',
+
+    'testimonials.eyebrow': 'Reviews',
+    'testimonials.title': 'What our clients say',
+
+    'cta.title': 'Your best self awaits',
+    'cta.subtitle': 'Book in seconds and leave it to good hands.',
+    'cta.button': 'Book now',
+
+    'hours.eyebrow': 'Visit us',
+    'hours.title': 'Where to find us',
+    'hours.openHours': 'Hours',
+    'hours.weekdays': 'Monday to Friday',
+    'hours.saturday': 'Saturday',
+    'hours.sunday': 'Sunday',
+    'hours.weekdays.time': '9:00 – 21:00',
+    'hours.saturday.time': '9:00 – 20:00',
+    'hours.sunday.time': 'Closed',
+    'hours.address': 'Address',
+    'hours.contact': 'Contact',
+
+    'about.eyebrow': 'Our story',
+    'about.title': 'Craft, style and character',
+    'about.lead': 'What began with one chair and a razor is today a landmark for the man who cares about his image.',
+    'about.p1': 'We opened in 2009 with a simple idea: bring back the barbershop of old — where the client is welcome, conversation flows and the cut is done with calm and mastery.',
+    'about.p2': 'Every barber at The Navaja is a craftsman. We train constantly, care for our tools and choose only premium products, because your image deserves it.',
+    'about.value1.title': 'Tradition',
+    'about.value1.text': 'Classic techniques inherited and perfected.',
+    'about.value2.title': 'Precision',
+    'about.value2.text': 'Every cut, cared for to the millimeter.',
+    'about.value3.title': 'Atmosphere',
+    'about.value3.text': 'A warm space to relax and unwind.',
+
+    'book.eyebrow': 'Booking',
+    'book.title': 'Book your appointment',
+    'book.subtitle': 'Choose service, barber and time. We confirm instantly.',
+    'book.form.title': 'Appointment request',
+    'book.form.name': 'Name',
+    'book.form.phone': 'Phone',
+    'book.form.service': 'Service',
+    'book.form.barber': 'Barber',
+    'book.form.barber.any': 'No preference',
+    'book.form.date': 'Date',
+    'book.form.time': 'Time',
+    'book.form.submit': 'Request appointment',
+    'book.form.note': 'Demo — the form does not send real data.',
+    'book.form.success': '✓ Request received! We’ll contact you to confirm.',
+
+    'footer.tagline': 'Classic barbershop with soul. Cuts, beard and straight-razor shaves since 2009.',
+    'footer.explore': 'Explore',
+    'footer.visit': 'Visit',
+    'footer.follow': 'Follow',
+    'footer.rights': 'All rights reserved.',
+    'footer.disclaimer': 'Fictional website created for demonstration purposes.',
+  },
+} as const;
